@@ -11,11 +11,15 @@ import cl.unab.agendacontactosapp.databinding.FragmentAgregarBinding
 
 class AgregarFragment : Fragment() {
 
+    private var _binding: FragmentAgregarBinding? = null
+    private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_agregar, container, false)
+        _binding = FragmentAgregarBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
 }
