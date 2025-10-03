@@ -22,7 +22,7 @@ class ContactoAdapter(private val contactos: List<Contacto>): RecyclerView.Adapt
 
     override fun onBindViewHolder(holder: ContactoViewHolder, position: Int) {
         val contacto = contactos[position]
-        holder.tvNombreCompleto.text = "${contacto.nombre} ${contacto.apellido}"
+        holder.tvNombreCompleto.text = "${contacto.nombreCompleto}"
         holder.tvTelefono.text = "${contacto.telefono}"
     }
 
