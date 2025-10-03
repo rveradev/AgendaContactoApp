@@ -2,6 +2,7 @@ package cl.unab.agendacontactosapp
 
 import android.Manifest
 import android.content.ContentResolver
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.ContactsContract
@@ -93,7 +94,15 @@ class ListaFragment : Fragment() {
         val recyclerview = binding.rvContactos
         recyclerview.layoutManager = LinearLayoutManager(context)
 
-        val adapter = ContactoAdapter(contactos)
+        val onContactoClick: (Contacto) -> Unit = {
+            val intent = Intent(requireContext(), DetalleContactoActivity::class.java)
+            intent.putExtra(DetalleContactoActivity.ARG_NOMBRE, it.nombreCompleto)
+            intent.putExtra(DetalleContactoActivity.ARG_TELEFONO, it.telefono)
+
+            startActivity(intent)
+        }
+
+        val adapter = ContactoAdapter(contactos, onContactoClick)
         recyclerview.adapter = adapter
     }
 
