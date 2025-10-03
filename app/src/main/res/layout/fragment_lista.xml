@@ -6,4 +6,10 @@
     android:padding="16dp"
     tools:context=".ListaFragment">
 
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_contactos"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:listitem="@layout/item_contacto"/>
+
 </FrameLayout>
