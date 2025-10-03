@@ -1,8 +1,10 @@
 package cl.unab.agendacontactosapp
 
 import android.Manifest
+import android.content.ContentResolver
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.ContactsContract
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -10,13 +12,16 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
 import cl.unab.agendacontactosapp.contacto.Contacto
+import cl.unab.agendacontactosapp.contacto.ContactoAdapter
 import cl.unab.agendacontactosapp.databinding.FragmentListaBinding
 
 class ListaFragment : Fragment() {
 
     private var _binding: FragmentListaBinding? = null
     private val binding get() = _binding!!
+    private var contactos = mutableListOf<Contacto>()
 
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -48,6 +53,9 @@ class ListaFragment : Fragment() {
             // Pedir permiso
             requestPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
         }
+
+        // Cargar lista de contactos
+        mostrarListaContactos()
     }
 
     override fun onDestroyView() {
@@ -56,7 +64,37 @@ class ListaFragment : Fragment() {
     }
 
     private fun cargarContactos(){
-        Toast.makeText(context, "PERMISO CONCEDIDO", Toast.LENGTH_LONG).show()
+        val contentResolver = requireActivity().contentResolver
+
+        val cursor = contentResolver.query(
+            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+            null,
+            null,
+            null,
+            ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " ASC"
+        )
+
+        cursor?.use {
+            val nombreCompletoIndex = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+            val telefonoIndex = it.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
+
+            while (it.moveToNext()) {
+                val nombreCompleto = it.getString(nombreCompletoIndex)
+                val telefono = it.getString(telefonoIndex)
+                contactos.add(Contacto(
+                    nombreCompleto = nombreCompleto,
+                    telefono = telefono
+                ))
+            }
+        }
+    }
+
+    private fun mostrarListaContactos(){
+        val recyclerview = binding.rvContactos
+        recyclerview.layoutManager = LinearLayoutManager(context)
+
+        val adapter = ContactoAdapter(contactos)
+        recyclerview.adapter = adapter
     }
 
 }
