@@ -7,11 +7,25 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import cl.unab.agendacontactosapp.R
 
-class ContactoAdapter(private val contactos: List<Contacto>): RecyclerView.Adapter<ContactoAdapter.ContactoViewHolder>() {
+class ContactoAdapter(
+    private val contactos: List<Contacto>,
+    private val onContactoClick: (Contacto) -> Unit
+): RecyclerView.Adapter<ContactoAdapter.ContactoViewHolder>() {
 
     class ContactoViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvNombreCompleto: TextView = view.findViewById(R.id.tv_lista_nombre_completo)
         val tvTelefono: TextView = view.findViewById(R.id.tv_lista_telefono)
+
+        fun bind(contacto: Contacto, onContactoClick: (Contacto) -> Unit){
+            tvNombreCompleto.text = "${contacto.nombreCompleto}"
+            tvTelefono.text = "${contacto.telefono}"
+
+            itemView.setOnClickListener {
+                onContactoClick(contacto)
+            }
+        }
+
+
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContactoViewHolder {
@@ -21,9 +35,7 @@ class ContactoAdapter(private val contactos: List<Contacto>): RecyclerView.Adapt
     }
 
     override fun onBindViewHolder(holder: ContactoViewHolder, position: Int) {
-        val contacto = contactos[position]
-        holder.tvNombreCompleto.text = "${contacto.nombreCompleto}"
-        holder.tvTelefono.text = "${contacto.telefono}"
+        holder.bind(contactos[position], onContactoClick)
     }
 
     override fun getItemCount() = contactos.size
