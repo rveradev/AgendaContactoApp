@@ -6,7 +6,6 @@ import kotlinx.serialization.Serializable
 
 @Parcelize
 data class Contacto(
-    val nombre: String,
-    val apellido: String,
-    val telefono: Int
+    val nombreCompleto: String,
+    val telefono: String
 ) : Parcelable
